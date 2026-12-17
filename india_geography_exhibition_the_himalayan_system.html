@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Geography Exhibition: The Himalayan System</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Playfair Display (curatorial serif) & Inter (clean museum label sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            charcoal: {
+              950: '#0b0e14',
+              900: '#121721',
+              800: '#1c2433',
+              700: '#2a3548',
+            },
+            parchment: {
+              50: '#fcfbf9',
+              100: '#f5f2eb',
+              200: '#e9e2d4',
+              300: '#d6cbb5',
+            },
+            museum: {
+              gold: '#a68952',
+              slate: '#3c5368',
+              moss: '#354f44',
+              ochre: '#7c5c3e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle exhibition styling & interactive SVG states */
+    .svg-exhibit-range {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .svg-exhibit-range:hover {
+      filter: brightness(1.12);
+    }
+    .svg-exhibit-active {
+      filter: drop-shadow(0 0 14px rgba(166, 137, 82, 0.55)) brightness(1.16);
+    }
+    .plaque-border {
+      border: 1px solid #e9e2d4;
+      box-shadow: 0 10px 30px -15px rgba(18, 23, 33, 0.08);
+    }
+    .plaque-border-dark {
+      border: 1px solid rgba(214, 203, 181, 0.16);
+    }
+    /* Custom thin scrollbar for gallery map bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-parchment-50 text-charcoal-800 antialiased selection:bg-museum-gold/25 selection:text-charcoal-950">
+
+  <!-- TOP CURATORIAL HEADER -->
+  <header class="bg-charcoal-950 text-parchment-100 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between text-xs tracking-wider uppercase">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2 h-2 rounded-full bg-museum-gold"></span>
+        <span class="font-semibold text-parchment-50">National Archive of Physical Geography</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-5 text-parchment-300/80">
+        <span>Gallery 01: The Northern Wall</span>
+        <span class="text-white/20">|</span>
+        <span>Permanent Collection</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1) DRAMATIC MUSEUM-ENTRANCE HERO SECTION -->
+  <section id="entrance" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-charcoal-950 text-parchment-50">
+    <!-- Atmospheric Deep Slate Sky -->
+    <div class="absolute inset-0 bg-gradient-to-b from-charcoal-950 via-[#151e2d] to-[#233245]"></div>
+    <!-- Subtle Archival Grid Overlay -->
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(to right, #f5f2eb 1px, transparent 1px), linear-gradient(to bottom, #f5f2eb 1px, transparent 1px); background-size: 64px 64px;"></div>
+    <!-- Soft Gallery Spotlight Halo -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] max-w-4xl h-80 bg-museum-gold/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <!-- Layered Mountain Silhouette SVG Backdrop -->
+    <svg class="absolute bottom-0 inset-x-0 w-full h-[42vh] min-h-[240px] pointer-events-none" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <!-- Distant Himadri Silhouette -->
+      <path d="M0,295 L140,175 L250,235 L400,105 L540,210 L690,65 L825,180 L970,88 L1120,205 L1275,118 L1380,205 L1440,170 L1440,400 L0,400 Z" fill="#1b2636" opacity="0.9"/>
+      <!-- Subtle Gold-Alabaster Ridge Highlights -->
+      <path d="M690,65 L748,118 L718,125 L692,108 L660,130 L634,114 Z" fill="#f5f2eb" opacity="0.22"/>
+      <path d="M400,105 L446,145 L418,152 L398,136 L372,154 L356,144 Z" fill="#f5f2eb" opacity="0.18"/>
+      <path d="M970,88 L1022,132 L995,138 L970,122 L944,140 L922,126 Z" fill="#f5f2eb" opacity="0.18"/>
+      <!-- Mid Himachal Silhouette -->
+      <path d="M0,330 L200,235 L360,298 L570,210 L755,288 L935,205 L1145,280 L1320,218 L1440,270 L1440,400 L0,400 Z" fill="#131b26"/>
+      <!-- Foreground Shivalik Foothills -->
+      <path d="M0,372 L240,312 L480,360 L740,302 L990,355 L1240,308 L1440,350 L1440,400 L0,400 Z" fill="#0b0e14"/>
+    </svg>
+
+    <!-- Museum Entrance Title Plaque -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-24 sm:pb-32">
+      <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-museum-gold/40 bg-charcoal-950/60 backdrop-blur-sm text-parchment-200 text-xs uppercase tracking-[0.2em] mb-8">
+        <span>Gallery 01</span>
+        <span class="w-1 h-1 rounded-full bg-museum-gold"></span>
+        <span>The Northern Wall</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.1] text-parchment-50 mb-6">
+        India Geography Exhibition:<br />
+        <span class="italic font-normal text-parchment-200">The Himalayan System</span>
+      </h1>
+
+      <div class="w-24 h-px bg-museum-gold/70 mx-auto my-7"></div>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-parchment-200/85 font-light leading-relaxed mb-10">
+        A curated digital exhibition tracing India’s towering northern arc—from the crystalline snowfields of the <strong class="font-medium text-parchment-50">Himadri</strong> across the forested valleys of the <strong class="font-medium text-parchment-50">Himachal</strong> to the sedimentary foothills of the <strong class="font-medium text-parchment-50">Shivaliks</strong>.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#cross-section" class="w-full sm:w-auto px-8 py-3.5 rounded-sm bg-parchment-100 text-charcoal-950 font-semibold text-sm tracking-wide uppercase hover:bg-white transition shadow-lg">
+          Enter Exhibition Halls
+        </a>
+        <a href="#hall-v" class="w-full sm:w-auto px-8 py-3.5 rounded-sm border border-parchment-300/40 text-parchment-100 font-medium text-sm tracking-wide uppercase hover:bg-white/10 transition">
+          Specimen &amp; Landmark Atlas
+        </a>
+      </div>
+
+      <!-- Exhibition Floor Metadata -->
+      <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto text-left">
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-museum-gold font-semibold">Exhibition Halls</div>
+          <div class="font-serif text-xl text-parchment-50 mt-1">06 Curated Wings</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-museum-gold font-semibold">Arc Length</div>
+          <div class="font-serif text-xl text-parchment-50 mt-1">~2,400 km</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-museum-gold font-semibold">Parallel Ranges</div>
+          <div class="font-serif text-xl text-parchment-50 mt-1">3 Primary Belts</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-museum-gold font-semibold">Highest Crest</div>
+          <div class="font-serif text-xl text-parchment-50 mt-1">8,849 m ASL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) STICKY INTERACTIVE EXHIBITION MAP / GALLERY NAVIGATION BAR -->
+  <nav aria-label="Exhibition Gallery Map" class="sticky top-0 z-40 bg-parchment-50/95 backdrop-blur-md border-b border-parchment-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-3 text-xs sm:text-sm font-medium whitespace-nowrap">
+        <span class="hidden lg:inline-flex items-center gap-1.5 pr-4 mr-2 border-r border-parchment-200 text-[11px] uppercase tracking-widest text-museum-gold font-bold">
+          Floor Map
+        </span>
+        <a href="#hall-i" class="px-3 py-1.5 rounded-sm text-charcoal-800 hover:bg-parchment-200/70 transition">
+          <span class="text-museum-gold font-semibold mr-1">I</span> Himadri
+        </a>
+        <a href="#hall-ii" class="px-3 py-1.5 rounded-sm text-charcoal-800 hover:bg-parchment-200/70 transition">
+          <span class="text-museum-gold font-semibold mr-1">II</span> Himachal
+        </a>
+        <a href="#hall-iii" class="px-3 py-1.5 rounded-sm text-charcoal-800 hover:bg-parchment-200/70 transition">
+          <span class="text-museum-gold font-semibold mr-1">III</span> Shivalik
+        </a>
+        <a href="#hall-iv" class="px-3 py-1.5 rounded-sm text-charcoal-800 hover:bg-parchment-200/70 transition">
+          <span class="text-museum-gold font-semibold mr-1">IV</span> Regional Arcs
+        </a>
+        <a href="#hall-v" class="px-3 py-1.5 rounded-sm text-charcoal-800 hover:bg-parchment-200/70 transition">
+          <span class="text-museum-gold font-semibold mr-1">V</span> Peaks &amp; Passes Atlas
+        </a>
+        <a href="#hall-vi" class="px-3 py-1.5 rounded-sm text-charcoal-800 hover:bg-parchment-200/70 transition">
+          <span class="text-museum-gold font-semibold mr-1">VI</span> Comparative Archive
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 3) INTERACTIVE CROSS-SECTION EXHIBITION DIAGRAM -->
+  <section id="cross-section" class="py-20 sm:py-24 bg-parchment-100 border-b border-parchment-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-museum-gold mb-2">Interactive Orientation Exhibit • EX-00</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-950">Cross-Section of the Himalayan System</h2>
+          <p class="text-charcoal-700/85 mt-3 text-base leading-relaxed">
+            Select any of the three parallel mountain belts on the gallery elevation diagram to inspect its curatorial plaque—detailing elevation, rock core, climate, and geological significance.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-range="himadri" class="range-btn px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-charcoal-900 text-parchment-50 border border-charcoal-900">
+            Himadri
+          </button>
+          <button data-range="himachal" class="range-btn px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-parchment-50 text-charcoal-800 border border-parchment-300 hover:bg-parchment-200">
+            Himachal
+          </button>
+          <button data-range="shivalik" class="range-btn px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-parchment-50 text-charcoal-800 border border-parchment-300 hover:bg-parchment-200">
+            Shivalik
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- SVG Elevation Diagram -->
+        <div class="lg:col-span-7 bg-parchment-50 plaque-border rounded-sm p-5 sm:p-7 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-charcoal-700/70 mb-4 font-semibold">
+            <span>← South (Indo-Gangetic Plains)</span>
+            <span class="hidden sm:inline text-museum-gold">Click range to inspect plaque</span>
+            <span>North (Tibetan Plateau) →</span>
+          </div>
+
+          <div class="w-full overflow-hidden rounded-sm bg-gradient-to-b from-[#e8eef3] via-[#f4f6f8] to-[#ede6d9] border border-parchment-200">
+            <svg viewBox="0 0 800 380" class="w-full h-auto block" role="img" aria-label="Interactive cross-section diagram of Shivalik, Himachal, and Himadri ranges">
+              <!-- Archival Elevation Grid -->
+              <g stroke="#cbd5e1" stroke-dasharray="3 5" stroke-width="1">
+                <line x1="0" y1="80" x2="800" y2="80"/>
+                <line x1="0" y1="160" x2="800" y2="160"/>
+                <line x1="0" y1="240" x2="800" y2="240"/>
+                <line x1="0" y1="320" x2="800" y2="320"/>
+              </g>
+              <g fill="#475569" font-size="11" font-family="Inter, sans-serif">
+                <text x="12" y="74">8,000 m</text>
+                <text x="12" y="154">5,500 m</text>
+                <text x="12" y="234">3,000 m</text>
+                <text x="12" y="314">1,000 m</text>
+              </g>
+
+              <!-- Plains Base -->
+              <path d="M0,335 L130,335 L130,380 L0,380 Z" fill="#d3decb"/>
+              <text x="65" y="357" text-anchor="middle" fill="#354f44" font-size="11" font-weight="600">Plains</text>
+
+              <!-- Tibetan Plateau -->
+              <path d="M645,190 L800,190 L800,380 L645,380 Z" fill="#d8cbb8"/>
+              <text x="725" y="220" text-anchor="middle" fill="#5c4632" font-size="12" font-weight="600">Tibetan</text>
+              <text x="725" y="236" text-anchor="middle" fill="#5c4632" font-size="12" font-weight="600">Plateau</text>
+
+              <!-- Shivalik Range -->
+              <g id="svg-shivalik" class="svg-exhibit-range" onclick="selectRange('shivalik')">
+                <path d="M120,335 Q165,280 215,285 Q255,290 285,320 L285,380 L120,380 Z" fill="#7c5c3e"/>
+                <path d="M150,305 Q185,275 230,287 L240,300 Q190,295 150,305 Z" fill="#4f6d4f" opacity="0.65"/>
+                <text x="200" y="346" text-anchor="middle" fill="#fcfbf9" font-size="13" font-weight="600" font-family="Playfair Display, serif">Shivalik</text>
+                <text x="200" y="362" text-anchor="middle" fill="#e9e2d4" font-size="10">900–1,100 m</text>
+              </g>
+
+              <!-- Dun Valley -->
+              <text x="292" y="308" text-anchor="middle" fill="#3c5368" font-size="10" font-style="italic">Duns</text>
+
+              <!-- Himachal Range -->
+              <g id="svg-himachal" class="svg-exhibit-range" onclick="selectRange('himachal')">
+                <path d="M275,320 L345,215 L410,235 L465,280 L465,380 L275,380 Z" fill="#354f44"/>
+                <path d="M312,265 L345,215 L380,226 L360,255 L340,248 Z" fill="#527465" opacity="0.8"/>
+                <text x="370" y="338" text-anchor="middle" fill="#fcfbf9" font-size="14" font-weight="600" font-family="Playfair Display, serif">Himachal</text>
+                <text x="370" y="355" text-anchor="middle" fill="#d3decb" font-size="10">3,700–4,500 m</text>
+              </g>
+
+              <!-- Himadri Range -->
+              <g id="svg-himadri" class="svg-exhibit-range svg-exhibit-active" onclick="selectRange('himadri')">
+                <path d="M445,285 L525,98 L565,135 L605,72 L655,190 L655,380 L445,380 Z" fill="#2a3d52"/>
+                <path d="M525,98 L552,126 L536,132 L522,120 L504,136 L494,128 Z" fill="#fcfbf9"/>
+                <path d="M605,72 L638,145 L615,138 L600,152 L582,132 L572,138 Z" fill="#ffffff"/>
+                <text x="558" y="330" text-anchor="middle" fill="#fcfbf9" font-size="15" font-weight="600" font-family="Playfair Display, serif">Himadri</text>
+                <text x="558" y="348" text-anchor="middle" fill="#cbd5e1" font-size="10">~6,000 m avg.</text>
+              </g>
+
+              <!-- Thrust Labels -->
+              <text x="128" y="372" font-size="9" fill="#e9e2d4" font-weight="600">HFT</text>
+              <text x="280" y="372" font-size="9" fill="#e9e2d4" font-weight="600">MBT</text>
+              <text x="454" y="372" font-size="9" fill="#e9e2d4" font-weight="600">MCT</text>
+            </svg>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-parchment-200 flex flex-wrap gap-x-6 gap-y-1 text-[11px] text-charcoal-700/75">
+            <span><strong class="text-charcoal-900">HFT:</strong> Himalayan Frontal Thrust</span>
+            <span><strong class="text-charcoal-900">MBT:</strong> Main Boundary Thrust</span>
+            <span><strong class="text-charcoal-900">MCT:</strong> Main Central Thrust</span>
+          </div>
+        </div>
+
+        <!-- Clickable Exhibit Plaque -->
+        <div class="lg:col-span-5">
+          <div id="exhibit-plaque" class="h-full bg-parchment-50 plaque-border rounded-sm p-6 sm:p-8 flex flex-col justify-between transition-all duration-300">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) DEDICATED CURATED EXHIBIT HALLS -->
+
+  <!-- HALL I: HIMADRI (GREAT HIMALAYAS) -->
+  <section id="hall-i" class="py-20 sm:py-24 bg-parchment-50 border-b border-parchment-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-museum-gold mb-2">Hall I • Exhibit EX-01</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-950 leading-tight">Himadri<br /><span class="italic font-normal text-charcoal-700">The Great Himalayas</span></h2>
+          <div class="w-16 h-px bg-museum-gold my-5"></div>
+          <p class="text-sm text-charcoal-700/85 leading-relaxed">
+            The northernmost, highest, and most continuous mountain belt of the Himalayan system. Forming an unbroken crystalline wall above the permanent snowline, the Himadri houses Earth’s loftiest summits and cradles the perennial glaciers of northern India.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-white plaque-border rounded-sm p-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-slate mb-2">EX-01A • Structure</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-900 mb-2">Continuous Granite Core</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Unlike the southern ranges, the Himadri forms an asymmetrical, unbroken crest averaging <strong>~6,000 meters</strong>. Its structural core is composed predominantly of hard crystalline granite and gneiss rocks.
+            </p>
+          </div>
+          <div class="bg-white plaque-border rounded-sm p-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-slate mb-2">EX-01B • Cryosphere</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-900 mb-2">Permanent Snowline &amp; Glaciers</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Sitting largely above the permanent snowline, vast icefields including the <strong>Gangotri</strong>, <strong>Yamunotri</strong>, and <strong>Zemu</strong> glaciers descend from its flanks year-round.
+            </p>
+          </div>
+          <div class="bg-white plaque-border rounded-sm p-6 sm:col-span-2">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-slate mb-2">EX-01C • Hydrology</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-900 mb-2">Source of Perennial River Systems</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Glacial meltwater from the Himadri sustains the great perennial river networks of the subcontinent—most notably the <strong>Ganga</strong>, <strong>Yamuna</strong>, and <strong>Indus</strong> systems—ensuring year-round flow across the Indo-Gangetic plains even during dry seasons.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALL II: HIMACHAL (LESSER HIMALAYAS) -->
+  <section id="hall-ii" class="py-20 sm:py-24 bg-parchment-100 border-b border-parchment-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-museum-gold mb-2">Hall II • Exhibit EX-02</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-950 leading-tight">Himachal<br /><span class="italic font-normal text-charcoal-700">The Lesser Himalayas</span></h2>
+          <div class="w-16 h-px bg-museum-gold my-5"></div>
+          <p class="text-sm text-charcoal-700/85 leading-relaxed">
+            Lying immediately south of the Himadri, this rugged temperate zone ranges between <strong>3,700 and 4,500 meters</strong>. It is composed of highly compressed and altered rocks, famed for its lush alpine valleys and historic hill stations.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="bg-parchment-50 plaque-border rounded-sm p-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-moss mb-2">EX-02A • Sub-Ranges</div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal-900 mb-2">Key Parallel Ridges</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Includes the <strong>Pir Panjal</strong> (the longest and most prominent range), the <strong>Dhauladhar</strong> range, and the <strong>Mahabharat</strong> range in Nepal.
+            </p>
+          </div>
+          <div class="bg-parchment-50 plaque-border rounded-sm p-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-moss mb-2">EX-02B • Valleys</div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal-900 mb-2">Fertile Intermontane Basins</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Encloses world-renowned valleys shaped by glacial and river erosion, notably <strong>Kashmir</strong>, <strong>Kangra</strong>, and <strong>Kullu</strong>.
+            </p>
+          </div>
+          <div class="bg-parchment-50 plaque-border rounded-sm p-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-moss mb-2">EX-02C • Settlements</div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal-900 mb-2">Historic Hill Stations</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Cool summers and pine-forested slopes fostered renowned towns such as <strong>Shimla</strong>, <strong>Mussoorie</strong>, <strong>Dharamshala</strong>, and <strong>Nainital</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALL III: SHIVALIK (OUTER HIMALAYAS) -->
+  <section id="hall-iii" class="py-20 sm:py-24 bg-parchment-50 border-b border-parchment-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-museum-gold mb-2">Hall III • Exhibit EX-03</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-950 leading-tight">Shivalik<br /><span class="italic font-normal text-charcoal-700">The Outer Himalayas</span></h2>
+          <div class="w-16 h-px bg-museum-gold my-5"></div>
+          <p class="text-sm text-charcoal-700/85 leading-relaxed">
+            The southernmost and geologically youngest belt of the Himalayas, rising to <strong>900–1,100 meters</strong> with widths varying from 10 to 50 km. It forms the ecological gateway between the plains and the high mountains.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-white plaque-border rounded-sm p-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-ochre mb-2">EX-03A • Composition</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-900 mb-2">Unconsolidated Sediments</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Built from thick layers of gravel, alluvium, and unconsolidated sediments carried down by rivers from the main Himalayan ranges farther north, making the slopes sensitive to erosion and landslides.
+            </p>
+          </div>
+          <div class="bg-white plaque-border rounded-sm p-6">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-museum-ochre mb-2">EX-03B • Landforms</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-900 mb-2">The Longitudinal Duns</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed">
+              Broad longitudinal valleys nestled between the Lesser Himalayas and the Shivaliks are known as <strong>Duns</strong>—famous examples include <strong>Dehradun</strong>, <strong>Kotli Dun</strong>, and <strong>Patli Dun</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALL IV: REGIONAL DIVISIONS (WEST TO EAST) -->
+  <section id="hall-iv" class="py-20 sm:py-24 bg-parchment-100 border-b border-parchment-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-museum-gold mb-2">Hall IV • Exhibit EX-04</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-950">Regional Arcs (West to East)</h2>
+        <p class="text-charcoal-700/85 mt-3 text-base leading-relaxed">
+          Beyond their north–south parallel belts, the Himalayas are demarcated longitudinally by major antecedent river valleys running from the Indus in the west to the Dihang in the east.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- EX-04A -->
+        <article class="bg-parchment-50 plaque-border rounded-sm p-6 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-museum-slate mb-3 pb-2 border-b border-parchment-200">
+              <span>EX-04A</span>
+              <span>Indus – Satluj</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-950 mb-2">Punjab / Kashmir Himalayas</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed mb-4">
+              The widest western sector encompassing the Karakoram, Ladakh, Zanskar, and Pir Panjal ranges, alongside the fertile Kashmir Valley and saffron-bearing Karewas.
+            </p>
+          </div>
+          <div class="text-xs text-charcoal-700/80 pt-3 border-t border-parchment-200">
+            <strong class="text-charcoal-950">Highlights:</strong> Dal Lake, Zoji La, Pir Panjal
+          </div>
+        </article>
+
+        <!-- EX-04B -->
+        <article class="bg-parchment-50 plaque-border rounded-sm p-6 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-museum-moss mb-3 pb-2 border-b border-parchment-200">
+              <span>EX-04B</span>
+              <span>Satluj – Kali</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-950 mb-2">Kumaon Himalayas</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed mb-4">
+              Spanning Uttarakhand and parts of Himachal Pradesh, renowned for revered alpine peaks, sacred glacial shrines, and scenic tectonic lakes.
+            </p>
+          </div>
+          <div class="text-xs text-charcoal-700/80 pt-3 border-t border-parchment-200">
+            <strong class="text-charcoal-950">Highlights:</strong> Nanda Devi, Gangotri, Nainital
+          </div>
+        </article>
+
+        <!-- EX-04C -->
+        <article class="bg-parchment-50 plaque-border rounded-sm p-6 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-museum-gold mb-3 pb-2 border-b border-parchment-200">
+              <span>EX-04C</span>
+              <span>Kali – Teesta</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-950 mb-2">Nepal Himalayas</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed mb-4">
+              The longest and loftiest central division of the Himalayan arc, containing the highest concentration of 8,000-meter peaks on Earth.
+            </p>
+          </div>
+          <div class="text-xs text-charcoal-700/80 pt-3 border-t border-parchment-200">
+            <strong class="text-charcoal-950">Highlights:</strong> Mt. Everest, Kanchenjunga, Makalu
+          </div>
+        </article>
+
+        <!-- EX-04D -->
+        <article class="bg-parchment-50 plaque-border rounded-sm p-6 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest text-museum-ochre mb-3 pb-2 border-b border-parchment-200">
+              <span>EX-04D</span>
+              <span>Teesta – Dihang</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal-950 mb-2">Assam Himalayas</h3>
+            <p class="text-sm text-charcoal-700/85 leading-relaxed mb-4">
+              Narrower eastern sector receiving heavy monsoon precipitation, culminating in the sharp syntaxial bend at Namcha Barwa into the Purvanchal hills.
+            </p>
+          </div>
+          <div class="text-xs text-charcoal-700/80 pt-3 border-t border-parchment-200">
+            <strong class="text-charcoal-950">Highlights:</strong> Namcha Barwa, Brahmaputra Gorge
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) HALL V: FILTERABLE SPECIMEN & LANDMARK ATLAS -->
+  <section id="hall-v" class="py-20 sm:py-24 bg-charcoal-950 text-parchment-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-museum-gold mb-2">Hall V • Cataloged Collection</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment-50">Specimen &amp; Landmark Atlas</h2>
+          <p class="text-parchment-300/80 mt-3 text-base leading-relaxed">
+            Browse the exhibition’s cataloged specimens of peaks, historic mountain passes, glacial fields, and perennial river systems.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button data-tab="peaks" class="atlas-tab px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-museum-gold text-charcoal-950">Peaks</button>
+          <button data-tab="passes" class="atlas-tab px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-charcoal-800 text-parchment-200 hover:bg-charcoal-700 border border-white/10">Passes</button>
+          <button data-tab="glaciers" class="atlas-tab px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-charcoal-800 text-parchment-200 hover:bg-charcoal-700 border border-white/10">Glaciers</button>
+          <button data-tab="rivers" class="atlas-tab px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-charcoal-800 text-parchment-200 hover:bg-charcoal-700 border border-white/10">Rivers</button>
+        </div>
+      </div>
+
+      <!-- Catalog Display Grid -->
+      <div id="atlas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) HALL VI: COMPARATIVE ARCHIVE TABLE -->
+  <section id="hall-vi" class="py-20 sm:py-24 bg-parchment-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-museum-gold mb-2">Hall VI • Reference Archive</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-950">Comparative Archive Table</h2>
+        <p class="text-charcoal-700/85 mt-3 text-base leading-relaxed">
+          A scholarly reference summarizing elevation, rock composition, continuity, and climate across the three parallel Himalayan belts.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto bg-white plaque-border rounded-sm">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="bg-charcoal-900 text-parchment-50 text-xs uppercase tracking-wider">
+              <th class="p-4 sm:p-5 font-semibold w-1/5">Attribute</th>
+              <th class="p-4 sm:p-5 font-semibold text-parchment-200 w-[26.6%]">Himadri (Great Himalayas)</th>
+              <th class="p-4 sm:p-5 font-semibold text-emerald-200/90 w-[26.6%]">Himachal (Lesser Himalayas)</th>
+              <th class="p-4 sm:p-5 font-semibold text-amber-200/90 w-[26.6%]">Shivalik (Outer Himalayas)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-parchment-200 text-sm text-charcoal-800">
+            <tr class="hover:bg-parchment-50/80 transition">
+              <td class="p-4 sm:p-5 font-semibold text-charcoal-950">Position</td>
+              <td class="p-4 sm:p-5">Northernmost inner range</td>
+              <td class="p-4 sm:p-5">Middle belt south of Himadri</td>
+              <td class="p-4 sm:p-5">Southernmost outer foothills</td>
+            </tr>
+            <tr class="hover:bg-parchment-50/80 transition">
+              <td class="p-4 sm:p-5 font-semibold text-charcoal-950">Avg. Elevation</td>
+              <td class="p-4 sm:p-5">~6,000 m (peaks up to 8,849 m)</td>
+              <td class="p-4 sm:p-5">3,700 – 4,500 m</td>
+              <td class="p-4 sm:p-5">900 – 1,100 m</td>
+            </tr>
+            <tr class="hover:bg-parchment-50/80 transition">
+              <td class="p-4 sm:p-5 font-semibold text-charcoal-950">Continuity &amp; Width</td>
+              <td class="p-4 sm:p-5">Most continuous range; 120–190 km wide</td>
+              <td class="p-4 sm:p-5">Rugged &amp; dissected; ~50 km wide</td>
+              <td class="p-4 sm:p-5">Discontinuous foothills; 10–50 km wide</td>
+            </tr>
+            <tr class="hover:bg-parchment-50/80 transition">
+              <td class="p-4 sm:p-5 font-semibold text-charcoal-950">Rock Composition</td>
+              <td class="p-4 sm:p-5">Core of crystalline granite &amp; gneiss</td>
+              <td class="p-4 sm:p-5">Highly compressed &amp; altered rocks</td>
+              <td class="p-4 sm:p-5">Unconsolidated sediments &amp; alluvium</td>
+            </tr>
+            <tr class="hover:bg-parchment-50/80 transition">
+              <td class="p-4 sm:p-5 font-semibold text-charcoal-950">Climate &amp; Cover</td>
+              <td class="p-4 sm:p-5">Perennially snowbound; vast glaciers</td>
+              <td class="p-4 sm:p-5">Temperate; alpine meadows &amp; pines</td>
+              <td class="p-4 sm:p-5">Subtropical; dense deciduous forests</td>
+            </tr>
+            <tr class="hover:bg-parchment-50/80 transition">
+              <td class="p-4 sm:p-5 font-semibold text-charcoal-950">Signature Features</td>
+              <td class="p-4 sm:p-5">Mt. Everest, Kanchenjunga, Gangotri</td>
+              <td class="p-4 sm:p-5">Pir Panjal, Kashmir, Shimla, Kullu</td>
+              <td class="p-4 sm:p-5">Dehradun, Kotli Dun, Patli Dun</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURATORIAL FOOTER -->
+  <footer class="bg-charcoal-950 text-parchment-300/75 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-wide">
+      <div class="flex items-center gap-3 text-parchment-100 uppercase font-semibold">
+        <span class="w-1.5 h-1.5 rounded-full bg-museum-gold"></span>
+        <span>India Geography Exhibition: The Himalayan System</span>
+      </div>
+      <div class="text-parchment-300/60">
+        Gallery 01: The Northern Wall • Digital Exhibition Edition
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE EXHIBITION SCRIPT -->
+  <script>
+    // Interactive Cross-Section Exhibit Plaques
+    const rangeData = {
+      himadri: {
+        code: 'EX-01 • Northernmost Belt',
+        title: 'Himadri (Great Himalayas)',
+        elevation: '~6,000 m avg.',
+        geology: 'Granite & Crystalline',
+        climate: 'Perennially Snowbound',
+        significance: 'Unbroken high wall forming the primary glacial source of the Ganga, Yamuna, and Indus river systems.',
+        description: 'The highest and most continuous Himalayan range. Asymmetrical in profile, its towering peaks rise well above the permanent snowline and anchor the climate barrier of the Indian subcontinent.',
+        accent: 'border-t-4 border-t-museum-slate'
+      },
+      himachal: {
+        code: 'EX-02 • Middle Belt',
+        title: 'Himachal (Lesser Himalayas)',
+        elevation: '3,700 – 4,500 m',
+        geology: 'Compressed & Altered',
+        climate: 'Temperate Alpine',
+        significance: 'Home to the Pir Panjal, Dhauladhar, and Mahabharat ranges, along with fertile valleys and historic hill stations.',
+        description: 'Positioned south of the Himadri, this heavily dissected range features dense coniferous forests, lush meadows, and renowned intermontane basins such as Kashmir, Kangra, and Kullu.',
+        accent: 'border-t-4 border-t-museum-moss'
+      },
+      shivalik: {
+        code: 'EX-03 • Southernmost Foothills',
+        title: 'Shivalik (Outer Himalayas)',
+        elevation: '900 – 1,100 m',
+        geology: 'Unconsolidated Sediments',
+        climate: 'Subtropical Moist',
+        significance: 'Separated from the Himachal by broad longitudinal valleys called Duns (Dehradun, Kotli Dun, Patli Dun).',
+        description: 'The youngest parallel belt, formed from thick river-borne gravel and alluvium washed down from the higher ranges. Its foothills transition gradually into the fertile Indo-Gangetic Plains.',
+        accent: 'border-t-4 border-t-museum-ochre'
+      }
+    };
+
+    function selectRange(key) {
+      const data = rangeData[key];
+      if (!data) return;
+
+      // Update SVG active highlight
+      ['himadri', 'himachal', 'shivalik'].forEach(r => {
+        const el = document.getElementById(`svg-${r}`);
+        if (r === key) el.classList.add('svg-exhibit-active');
+        else el.classList.remove('svg-exhibit-active');
+      });
+
+      // Update selector buttons
+      document.querySelectorAll('.range-btn').forEach(btn => {
+        if (btn.dataset.range === key) {
+          btn.className = 'range-btn px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-charcoal-900 text-parchment-50 border border-charcoal-900';
+        } else {
+          btn.className = 'range-btn px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-parchment-50 text-charcoal-800 border border-parchment-300 hover:bg-parchment-200';
+        }
+      });
+
+      // Render Museum Plaque
+      const plaque = document.getElementById('exhibit-plaque');
+      plaque.className = `h-full bg-parchment-50 plaque-border rounded-sm p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${data.accent}`;
+      plaque.innerHTML = `
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-museum-gold mb-2">${data.code}</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-950 mb-4">${data.title}</h3>
+          <p class="text-sm text-charcoal-700/90 leading-relaxed mb-5">${data.description}</p>
+          <div class="p-4 rounded-sm bg-parchment-100 border border-parchment-200 text-sm text-charcoal-800 leading-relaxed mb-6">
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-museum-gold mb-1">Curatorial Note</span>
+            ${data.significance}
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-parchment-200">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-charcoal-700/60 font-semibold">Elevation</div>
+            <div class="text-xs sm:text-sm font-semibold text-charcoal-950 mt-0.5">${data.elevation}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-charcoal-700/60 font-semibold">Geology</div>
+            <div class="text-xs sm:text-sm font-semibold text-charcoal-950 mt-0.5">${data.geology}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-charcoal-700/60 font-semibold">Climate</div>
+            <div class="text-xs sm:text-sm font-semibold text-charcoal-950 mt-0.5">${data.climate}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.range-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectRange(btn.dataset.range));
+    });
+    selectRange('himadri');
+
+    // Cataloged Specimen & Landmark Atlas
+    const atlasData = {
+      peaks: [
+        { id: 'PK-01', name: 'Mount Everest', meta: '8,849 m • Nepal / Tibet', desc: 'World’s highest summit above sea level, crowning the Mahalangur Himal section of the Great Himalayas.' },
+        { id: 'PK-02', name: 'Kanchenjunga', meta: '8,586 m • Sikkim / Nepal', desc: 'India’s highest Himalayan peak and the third-highest mountain on Earth, rising above the Zemu Glacier.' },
+        { id: 'PK-03', name: 'Nanda Devi', meta: '7,816 m • Uttarakhand', desc: 'Highest peak located entirely within India, encircled by a protected high-altitude biosphere reserve.' },
+        { id: 'PK-04', name: 'Kamet', meta: '7,756 m • Uttarakhand', desc: 'Prominent pyramid-shaped peak in the Garhwal region near the Tibetan watershed.' },
+        { id: 'PK-05', name: 'Namcha Barwa', meta: '7,782 m • Eastern Anchor', desc: 'Marks the dramatic syntaxial bend where the Brahmaputra carves southward into Arunachal Pradesh.' },
+        { id: 'PK-06', name: 'Nanga Parbat', meta: '8,126 m • Western Anchor', desc: 'Forms the towering western terminus of the main Great Himalayan arc.' }
+      ],
+      passes: [
+        { id: 'PS-01', name: 'Zoji La', meta: '3,528 m • Ladakh / J&K', desc: 'Vital high-altitude corridor connecting the Kashmir Valley with Dras and the Ladakh plateau.' },
+        { id: 'PS-02', name: 'Shipki La', meta: '3,930 m • Himachal Pradesh', desc: 'Historic mountain pass on the Indo-Tibetan frontier through which the Satluj river enters India.' },
+        { id: 'PS-03', name: 'Bara-lacha La', meta: '4,890 m • Zanskar Range', desc: 'High crossroads pass linking Lahaul district in Himachal Pradesh to Ladakh.' },
+        { id: 'PS-04', name: 'Nathu La', meta: '4,310 m • Sikkim', desc: 'Strategic pass connecting Sikkim with Tibet’s Chumbi Valley along an ancient Silk Route branch.' },
+        { id: 'PS-05', name: 'Rohtang Pass', meta: '3,978 m • Pir Panjal', desc: 'Scenic mountain pass linking the Kullu Valley to the high-altitude Lahaul and Spiti basins.' },
+        { id: 'PS-06', name: 'Lipulekh Pass', meta: '5,334 m • Kumaon', desc: 'High Himalayan border pass linking the Kumaon region of Uttarakhand with Tibet.' }
+      ],
+      glaciers: [
+        { id: 'GL-01', name: 'Siachen Glacier', meta: '~76 km • Karakoram', desc: 'One of the longest glaciers outside the polar regions, feeding the Nubra and Shyok rivers.' },
+        { id: 'GL-02', name: 'Gangotri Glacier', meta: '~30 km • Uttarakhand', desc: 'Primary glacial source of the Bhagirathi river, emerging dramatically at Gaumukh.' },
+        { id: 'GL-03', name: 'Yamunotri Glacier', meta: 'Bandarpunch • Uttarakhand', desc: 'Nourishes the Yamuna river, the largest right-bank tributary of the Ganga.' },
+        { id: 'GL-04', name: 'Zemu Glacier', meta: '~26 km • Sikkim', desc: 'Largest glacier of the Eastern Himalayas, draining into the Teesta river basin.' },
+        { id: 'GL-05', name: 'Milam Glacier', meta: '~16 km • Kumaon', desc: 'Major valley glacier in the Kumaon Himalaya serving as the source of the Gori Ganga.' },
+        { id: 'GL-06', name: 'Baltoro Glacier', meta: '~63 km • Karakoram', desc: 'Immense alpine glacier framed by some of the steepest granite spires on Earth.' }
+      ],
+      rivers: [
+        { id: 'RV-01', name: 'The Ganga System', meta: 'Origin: Gangotri Glacier', desc: 'Perennial lifeline of northern India formed by the confluence of the Bhagirathi and Alaknanda.' },
+        { id: 'RV-02', name: 'The Indus System', meta: 'Origin: Near Mansarovar', desc: 'Trans-Himalayan river system joined by the Jhelum, Chenab, Ravi, Beas, and Satluj.' },
+        { id: 'RV-03', name: 'The Brahmaputra System', meta: 'Origin: Angsi Glacier', desc: 'Flows east as the Tsangpo in Tibet before curving sharply into India as the Dihang.' },
+        { id: 'RV-04', name: 'The Yamuna River', meta: 'Origin: Yamunotri Glacier', desc: 'Flows parallel to the Ganga across northern India before joining it at Prayagraj.' },
+        { id: 'RV-05', name: 'The Teesta River', meta: 'Origin: Zemu / Tso Lhamo', desc: 'Forms the geographical boundary separating the Nepal and Assam Himalayas.' },
+        { id: 'RV-06', name: 'The Kali (Sharda) River', meta: 'Origin: Kalapani Region', desc: 'Demarcates the longitudinal divide between the Kumaon and Nepal Himalayas.' }
+      ]
+    };
+
+    function renderAtlas(tabKey) {
+      const items = atlasData[tabKey] || [];
+      document.querySelectorAll('.atlas-tab').forEach(btn => {
+        if (btn.dataset.tab === tabKey) {
+          btn.className = 'atlas-tab px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-museum-gold text-charcoal-950';
+        } else {
+          btn.className = 'atlas-tab px-4 py-2 rounded-sm text-xs uppercase tracking-wider font-semibold transition bg-charcoal-800 text-parchment-200 hover:bg-charcoal-700 border border-white/10';
+        }
+      });
+
+      const grid = document.getElementById('atlas-grid');
+      grid.innerHTML = items.map(item => `
+        <article class="bg-charcoal-900 plaque-border-dark rounded-sm p-6 hover:border-museum-gold/50 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-widest mb-3 pb-2 border-b border-white/10">
+              <span class="text-museum-gold">${item.id}</span>
+              <span class="text-parchment-300/75">${item.meta}</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-parchment-50 mb-2">${item.name}</h3>
+            <p class="text-sm text-parchment-300/80 leading-relaxed">${item.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.atlas-tab').forEach(btn => {
+      btn.addEventListener('click', () => renderAtlas(btn.dataset.tab));
+    });
+    renderAtlas('peaks');
+  </script>
+</body>
+</html>
